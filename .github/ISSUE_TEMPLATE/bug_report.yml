@@ -1,0 +1,149 @@
+name: "Bug report"
+description: "Report a defect in @takk/bayesconsensus."
+title: "[bug] <one-line summary>"
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug. Please fill every section honestly, the maintainer reads every issue personally and complete context speeds up triage.
+
+        **Security vulnerabilities are NOT bugs filed here.** Email <davcavalcante@proton.me> with prefix `[SECURITY]`.
+
+  - type: dropdown
+    id: surface
+    attributes:
+      label: "Affected surface"
+      description: "Which part of BayesConsensus does the bug occur in?"
+      options:
+        - "consensus (ConsensusModel facade)"
+        - "dawidskene (EM E-step / M-step / fit)"
+        - "confusion (smoothing, normalization, reliability)"
+        - "vote (VoteSet, indexing, branded ids)"
+        - "majority (majority vote, weighted vote, EM init)"
+        - "calibration (simulation, Brier, reliability bins)"
+        - "adapter (tool descriptor, input parsing)"
+        - "audit / chain / verify"
+        - "node loaders (JSON / CSV)"
+        - "CLI (aggregate / consensus / reliability / audit-verify)"
+        - "types / .d.ts"
+        - "docs / README / SPEC"
+        - "CI / workflows"
+        - "not sure"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: "Package version"
+      description: "Output of `npm view @takk/bayesconsensus version`, or the git SHA if testing local source."
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: "Reproduction steps"
+      description: "Minimal, deterministic steps. Include shell commands, code snippets, env variables. Recreate the bug from a clean clone."
+      placeholder: |
+        1. `pnpm add @takk/bayesconsensus`
+        2. Code snippet:
+           ```ts
+           import { ConsensusModel } from '@takk/bayesconsensus';
+           // ...
+           ```
+        3. Observe...
+      render: bash
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behavior"
+      description: "What did you expect to happen? Cite SPEC.md or README if relevant."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Actual behavior"
+      description: "What happened instead? Paste full stack traces, error messages, consensus or reliability output if relevant."
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: "Terminal output"
+      description: "Paste relevant stderr/stdout here (it will be rendered as a code block)."
+      render: console
+    validations:
+      required: false
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: "Inference mode"
+      description: "Which mode was in use when the bug occurred?"
+      options:
+        - "soft (default, calibrated)"
+        - "hard (Fast Dawid-Skene)"
+        - "both / multiple"
+        - "not applicable"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: labels
+    attributes:
+      label: "Label space"
+      description: "Was the label space configured explicitly or discovered from the votes?"
+      options:
+        - "configured (labels passed to the model or --labels)"
+        - "discovered (inferred from the votes)"
+        - "both"
+        - "not applicable"
+    validations:
+      required: true
+
+  - type: input
+    id: node
+    attributes:
+      label: "Node version"
+      description: "Output of `node -v`. BayesConsensus requires Node >= 20.0.0; CI runs 20, 22, and 24."
+      placeholder: "v22.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: "Operating system"
+      description: "e.g. macOS 26 (Apple Silicon), Ubuntu 24.04, Debian 12, Windows 11. Some bugs are platform-specific."
+      placeholder: "macOS 26 (Apple Silicon)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: "Additional context"
+      description: "Anything else the maintainer should know, related issues, conjectured root cause, links to upstream issues, etc."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: "Pre-submission checklist"
+      options:
+        - label: "I read [SPEC.md](https://github.com/davccavalcante/bayesconsensus/blob/main/SPEC.md) and confirmed this is not documented behavior."
+          required: true
+        - label: "I searched existing issues and PRs for duplicates."
+          required: true
+        - label: "This is NOT a security vulnerability (those go to email per CONTRIBUTING §7)."
+          required: true

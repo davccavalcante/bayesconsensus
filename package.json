@@ -1,0 +1,226 @@
+{
+  "name": "@takk/bayesconsensus",
+  "version": "1.0.0",
+  "description": "Dawid-Skene consensus for multi-agent and multi-LLM disagreement: estimate the true label and per-agent reliability with calibrated confidence. Zero dependencies, node-free core, TypeScript-first.",
+  "keywords": [
+    "dawid-skene",
+    "consensus",
+    "multi-agent",
+    "llm-as-judge",
+    "label-aggregation",
+    "crowd-aggregation",
+    "confusion-matrix",
+    "reliability",
+    "em-algorithm",
+    "voting",
+    "hallucination-mitigation",
+    "calibration",
+    "bayesian",
+    "mcp",
+    "edge",
+    "nodejs",
+    "zero-dependency",
+    "typescript"
+  ],
+  "license": "Apache-2.0",
+  "author": "David C Cavalcante <davcavalcante@proton.me> (https://takk.ag)",
+  "homepage": "https://davccavalcante.github.io/bayesconsensus/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davccavalcante/bayesconsensus.git"
+  },
+  "bugs": {
+    "url": "https://github.com/davccavalcante/bayesconsensus/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@10.34.1",
+  "bin": {
+    "bayesconsensus": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "SPEC.md",
+    "SECURITY.md"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./consensus": {
+      "import": {
+        "types": "./dist/consensus/index.d.ts",
+        "default": "./dist/consensus/index.js"
+      },
+      "require": {
+        "types": "./dist/consensus/index.d.cts",
+        "default": "./dist/consensus/index.cjs"
+      }
+    },
+    "./dawidskene": {
+      "import": {
+        "types": "./dist/dawidskene/index.d.ts",
+        "default": "./dist/dawidskene/index.js"
+      },
+      "require": {
+        "types": "./dist/dawidskene/index.d.cts",
+        "default": "./dist/dawidskene/index.cjs"
+      }
+    },
+    "./confusion": {
+      "import": {
+        "types": "./dist/confusion/index.d.ts",
+        "default": "./dist/confusion/index.js"
+      },
+      "require": {
+        "types": "./dist/confusion/index.d.cts",
+        "default": "./dist/confusion/index.cjs"
+      }
+    },
+    "./vote": {
+      "import": {
+        "types": "./dist/vote/index.d.ts",
+        "default": "./dist/vote/index.js"
+      },
+      "require": {
+        "types": "./dist/vote/index.d.cts",
+        "default": "./dist/vote/index.cjs"
+      }
+    },
+    "./majority": {
+      "import": {
+        "types": "./dist/majority/index.d.ts",
+        "default": "./dist/majority/index.js"
+      },
+      "require": {
+        "types": "./dist/majority/index.d.cts",
+        "default": "./dist/majority/index.cjs"
+      }
+    },
+    "./calibration": {
+      "import": {
+        "types": "./dist/calibration/index.d.ts",
+        "default": "./dist/calibration/index.js"
+      },
+      "require": {
+        "types": "./dist/calibration/index.d.cts",
+        "default": "./dist/calibration/index.cjs"
+      }
+    },
+    "./adapter": {
+      "import": {
+        "types": "./dist/adapter/index.d.ts",
+        "default": "./dist/adapter/index.js"
+      },
+      "require": {
+        "types": "./dist/adapter/index.d.cts",
+        "default": "./dist/adapter/index.cjs"
+      }
+    },
+    "./audit": {
+      "import": {
+        "types": "./dist/audit/index.d.ts",
+        "default": "./dist/audit/index.js"
+      },
+      "require": {
+        "types": "./dist/audit/index.d.cts",
+        "default": "./dist/audit/index.cjs"
+      }
+    },
+    "./node": {
+      "import": {
+        "types": "./dist/node/index.d.ts",
+        "default": "./dist/node/index.js"
+      },
+      "require": {
+        "types": "./dist/node/index.d.cts",
+        "default": "./dist/node/index.cjs"
+      }
+    },
+    "./edge": {
+      "import": {
+        "types": "./dist/edge/index.d.ts",
+        "default": "./dist/edge/index.js"
+      },
+      "require": {
+        "types": "./dist/edge/index.d.cts",
+        "default": "./dist/edge/index.cjs"
+      }
+    },
+    "./diversity": {
+      "import": {
+        "types": "./dist/diversity/index.d.ts",
+        "default": "./dist/diversity/index.js"
+      },
+      "require": {
+        "types": "./dist/diversity/index.d.cts",
+        "default": "./dist/diversity/index.cjs"
+      }
+    },
+    "./online": {
+      "import": {
+        "types": "./dist/online/index.d.ts",
+        "default": "./dist/online/index.js"
+      },
+      "require": {
+        "types": "./dist/online/index.d.cts",
+        "default": "./dist/online/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "smoke:dist": "node scripts/smoke-dist.mjs",
+    "publint": "publint",
+    "attw": "attw --pack . --profile node16",
+    "size": "size-limit",
+    "verify": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run smoke:dist && pnpm run publint",
+    "prepublishOnly": "pnpm run build"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.4",
+    "@biomejs/biome": "^2.5.1",
+    "@size-limit/preset-small-lib": "^12.1.0",
+    "@types/node": "^25.0.0",
+    "publint": "^0.3.21",
+    "size-limit": "^12.1.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9",
+    "@vitest/coverage-v8": "^4.1.9"
+  },
+  "peerDependencies": {
+    "@takk/keymesh": "^1.0.0",
+    "@takk/modelchain": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@takk/keymesh": {
+      "optional": true
+    },
+    "@takk/modelchain": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "name": "core facade (root, brotli)",
+    "path": "dist/index.js",
+    "limit": "9 kB",
+    "brotli": true
+  },
+  {
+    "name": "consensus",
+    "path": "dist/consensus/index.js",
+    "limit": "8 kB",
+    "brotli": true
+  },
+  {
+    "name": "dawidskene",
+    "path": "dist/dawidskene/index.js",
+    "limit": "6 kB",
+    "brotli": true
+  },
+  {
+    "name": "diversity",
+    "path": "dist/diversity/index.js",
+    "limit": "3 kB",
+    "brotli": true
+  },
+  {
+    "name": "online",
+    "path": "dist/online/index.js",
+    "limit": "5 kB",
+    "brotli": true
+  },
+  {
+    "name": "edge barrel",
+    "path": "dist/edge/index.js",
+    "limit": "9 kB",
+    "brotli": true
+  },
+  {
+    "name": "node entry",
+    "path": "dist/node/index.js",
+    "limit": "10 kB",
+    "brotli": true,
+    "ignore": ["node:fs", "node:path", "fs", "path"]
+  }
+]

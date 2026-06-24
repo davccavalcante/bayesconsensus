@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="How BayesConsensus works, left to right. Step one, a fleet of agents votes on the same item and disagrees: three reliable agents and one rubber-stamp agent each cast a label, and each carries a learned reliability bar. Step two, the BayesConsensus engine runs the Dawid-Skene expectation-maximization algorithm: it estimates a confusion matrix per agent, learns who is reliable with no answer key, and weights every vote by that reliability. Step three, the output is a single consensus label with a calibrated confidence, where plain majority vote would return only a blind tally. The footer lists the differentiators: per-agent reliability, calibrated confidence, a tamper-evident audit trail, and zero dependencies, under the positioning the jury foreman for AI agents.">
+  <title>How BayesConsensus works: reliability-weighted Dawid-Skene consensus over a fleet of agents</title>
+  <desc>Agents vote and disagree; the Dawid-Skene engine learns each agent's reliability and weights the votes; the output is a consensus label with a calibrated confidence, not a blind majority tally.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#faf9f8"/>
+    </linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a8a29e"/>
+    </marker>
+    <marker id="arLight" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a817b"/>
+    </marker>
+  </defs>
+
+  <rect width="600" height="600" rx="22" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="598.5" height="598.5" rx="22" fill="none" stroke="#e7e5e4" stroke-width="1.5"/>
+
+  <!-- ===================== Header ===================== -->
+  <text x="40" y="50" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="500" letter-spacing="0.16em" fill="#78716c">DAWID-SKENE CONSENSUS</text>
+  <text x="40" y="84" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="25" font-weight="400" letter-spacing="-0.015em" fill="#1c1917">Disagreement in, trusted consensus out.</text>
+
+  <!-- ===================== Column headers with step badges ===================== -->
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="500" letter-spacing="0.1em" fill="#78716c">
+    <g transform="translate(36, 116)">
+      <circle cx="8" cy="-4" r="8" fill="#1c1917"/>
+      <text x="8" y="-1" text-anchor="middle" font-size="9" font-weight="700" fill="#fafaf9">1</text>
+      <text x="24" y="0" fill="#78716c">AGENTS VOTE</text>
+    </g>
+    <g transform="translate(212, 116)">
+      <circle cx="8" cy="-4" r="8" fill="#1c1917"/>
+      <text x="8" y="-1" text-anchor="middle" font-size="9" font-weight="700" fill="#fafaf9">2</text>
+      <text x="24" y="0" fill="#78716c">DAWID-SKENE EM</text>
+    </g>
+    <g transform="translate(416, 116)">
+      <circle cx="8" cy="-4" r="8" fill="#1c1917"/>
+      <text x="8" y="-1" text-anchor="middle" font-size="9" font-weight="700" fill="#fafaf9">3</text>
+      <text x="24" y="0" fill="#78716c">CONSENSUS</text>
+    </g>
+  </g>
+
+  <!-- ===================== Converging arrows, agents to engine ===================== -->
+  <g stroke="#a8a29e" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+    <path d="M 182 165 C 196 165, 198 272, 208 272"/>
+    <path d="M 182 233 C 198 233, 200 272, 208 272"/>
+    <path d="M 182 301 C 198 301, 200 272, 208 272"/>
+    <path d="M 182 369 C 196 369, 198 272, 208 272"/>
+  </g>
+
+  <!-- ===================== Column A, agents vote ===================== -->
+  <!-- model-a: reliable, yes -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif" transform="translate(36, 138)">
+    <rect x="0" y="0" width="146" height="56" rx="11" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+    <text x="13" y="22" font-size="12.5" font-weight="700" fill="#1c1917">model-a</text>
+    <rect x="96" y="11" width="38" height="20" rx="10" fill="#1c1917"/>
+    <text x="115" y="25" text-anchor="middle" font-size="11" font-weight="600" fill="#fafaf9">yes</text>
+    <text x="13" y="44" font-family="'JetBrains Mono', monospace" font-size="9" fill="#78716c">reliability</text>
+    <rect x="66" y="37" width="68" height="6" rx="3" fill="#e7e5e4"/>
+    <rect x="66" y="37" width="58" height="6" rx="3" fill="#15803d"/>
+  </g>
+  <!-- model-b: reliable, yes -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif" transform="translate(36, 206)">
+    <rect x="0" y="0" width="146" height="56" rx="11" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+    <text x="13" y="22" font-size="12.5" font-weight="700" fill="#1c1917">model-b</text>
+    <rect x="96" y="11" width="38" height="20" rx="10" fill="#1c1917"/>
+    <text x="115" y="25" text-anchor="middle" font-size="11" font-weight="600" fill="#fafaf9">yes</text>
+    <text x="13" y="44" font-family="'JetBrains Mono', monospace" font-size="9" fill="#78716c">reliability</text>
+    <rect x="66" y="37" width="68" height="6" rx="3" fill="#e7e5e4"/>
+    <rect x="66" y="37" width="52" height="6" rx="3" fill="#15803d"/>
+  </g>
+  <!-- model-c: mid reliability, no -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif" transform="translate(36, 274)">
+    <rect x="0" y="0" width="146" height="56" rx="11" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+    <text x="13" y="22" font-size="12.5" font-weight="700" fill="#1c1917">model-c</text>
+    <rect x="98" y="11" width="36" height="20" rx="10" fill="#1c1917"/>
+    <text x="116" y="25" text-anchor="middle" font-size="11" font-weight="600" fill="#fafaf9">no</text>
+    <text x="13" y="44" font-family="'JetBrains Mono', monospace" font-size="9" fill="#78716c">reliability</text>
+    <rect x="66" y="37" width="68" height="6" rx="3" fill="#e7e5e4"/>
+    <rect x="66" y="37" width="38" height="6" rx="3" fill="#15803d"/>
+  </g>
+  <!-- model-d: rubber stamp, unreliable, yes -->
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif" transform="translate(36, 342)">
+    <rect x="0" y="0" width="146" height="56" rx="11" fill="#ffffff" stroke="#e7e5e4" stroke-width="1"/>
+    <text x="13" y="22" font-size="12.5" font-weight="700" fill="#78716c">rubber-stamp</text>
+    <rect x="96" y="11" width="38" height="20" rx="10" fill="none" stroke="#d6d3d1" stroke-width="1"/>
+    <text x="115" y="25" text-anchor="middle" font-size="11" font-weight="600" fill="#78716c">yes</text>
+    <text x="13" y="44" font-family="'JetBrains Mono', monospace" font-size="9" fill="#78716c">reliability</text>
+    <rect x="66" y="37" width="68" height="6" rx="3" fill="#e7e5e4"/>
+    <rect x="66" y="37" width="16" height="6" rx="3" fill="#b91c1c"/>
+  </g>
+
+  <!-- ===================== Column B, the engine ===================== -->
+  <g transform="translate(208, 138)">
+    <rect x="0" y="0" width="184" height="260" rx="14" fill="#1c1917"/>
+    <text x="18" y="30" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="500" letter-spacing="0.08em" fill="#a8a29e">INFERENCE ENGINE</text>
+
+    <!-- row 1: confusion matrix per agent -->
+    <g transform="translate(18, 48)">
+      <rect x="0" y="0" width="9" height="9" rx="1.5" fill="#f5a98a"/>
+      <rect x="11" y="0" width="9" height="9" rx="1.5" fill="#3a3531"/>
+      <rect x="22" y="0" width="9" height="9" rx="1.5" fill="#3a3531"/>
+      <rect x="0" y="11" width="9" height="9" rx="1.5" fill="#3a3531"/>
+      <rect x="11" y="11" width="9" height="9" rx="1.5" fill="#f5a98a"/>
+      <rect x="22" y="11" width="9" height="9" rx="1.5" fill="#3a3531"/>
+      <rect x="0" y="22" width="9" height="9" rx="1.5" fill="#3a3531"/>
+      <rect x="11" y="22" width="9" height="9" rx="1.5" fill="#3a3531"/>
+      <rect x="22" y="22" width="9" height="9" rx="1.5" fill="#f5a98a"/>
+      <text x="44" y="13" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#fafaf9">Confusion matrix</text>
+      <text x="44" y="29" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#a8a29e">per agent, learned</text>
+    </g>
+
+    <!-- row 2: EM, no ground truth -->
+    <g transform="translate(18, 116)">
+      <g fill="none" stroke="#d6d3d1" stroke-width="2" stroke-linecap="round">
+        <path d="M 28 9 A 13 13 0 1 0 30 18" marker-end="url(#arLight)"/>
+      </g>
+      <text x="44" y="13" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#fafaf9">EM inference</text>
+      <text x="44" y="29" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#a8a29e">no labels needed</text>
+    </g>
+
+    <!-- row 3: reliability weighting (scales) -->
+    <g transform="translate(18, 184)">
+      <g stroke="#d6d3d1" stroke-width="2" stroke-linecap="round" fill="none">
+        <line x1="16" y1="2" x2="16" y2="30"/>
+        <line x1="3" y1="9" x2="29" y2="9"/>
+        <path d="M 3 9 L 0 20 L 6 20 Z" fill="#3a3531"/>
+        <path d="M 29 9 L 26 18 L 32 18 Z" fill="#f5a98a" stroke="#f5a98a"/>
+        <line x1="6" y1="30" x2="26" y2="30"/>
+      </g>
+      <text x="44" y="13" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#fafaf9">Vote weighting</text>
+      <text x="44" y="29" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#a8a29e">by reliability</text>
+    </g>
+  </g>
+
+  <!-- arrow engine to output -->
+  <g stroke="#a8a29e" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+    <path d="M 392 272 L 414 272"/>
+  </g>
+
+  <!-- ===================== Column C, consensus output ===================== -->
+  <g transform="translate(414, 138)">
+    <rect x="0" y="0" width="150" height="260" rx="14" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+    <text x="16" y="28" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500" letter-spacing="0.08em" fill="#78716c">VERDICT</text>
+
+    <!-- consensus label -->
+    <text x="16" y="74" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="40" font-weight="400" letter-spacing="-0.02em" fill="#1c1917">yes</text>
+    <g transform="translate(96, 52)">
+      <circle cx="13" cy="13" r="13" fill="#15803d"/>
+      <path d="M 7 13.5 L 11 17.5 L 19 9" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- calibrated confidence bar -->
+    <text x="16" y="108" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#57534e">calibrated confidence</text>
+    <rect x="16" y="118" width="118" height="14" rx="7" fill="#e7e5e4"/>
+    <rect x="16" y="118" width="106" height="14" rx="7" fill="#15803d"/>
+    <text x="16" y="152" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="500" fill="#15803d">0.90</text>
+
+    <!-- contrast with majority -->
+    <line x1="16" y1="172" x2="134" y2="172" stroke="#e7e5e4" stroke-width="1"/>
+    <text x="16" y="194" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#78716c">majority vote</text>
+    <text x="16" y="212" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#a8a29e">a blind 3 of 4 tally,</text>
+    <text x="16" y="227" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#a8a29e">no reliability, no probability</text>
+  </g>
+
+  <!-- ===================== Footer, differentiators + positioning ===================== -->
+  <line x1="40" y1="444" x2="560" y2="444" stroke="#e7e5e4" stroke-width="1"/>
+
+  <g font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1c1917">
+    <g transform="translate(40, 470)">
+      <rect x="0" y="0" width="150" height="30" rx="15" fill="#f4f3f2" stroke="#e7e5e4" stroke-width="1"/>
+      <circle cx="18" cy="15" r="3.5" fill="#15803d"/>
+      <text x="30" y="19">per-agent reliability</text>
+    </g>
+    <g transform="translate(200, 470)">
+      <rect x="0" y="0" width="158" height="30" rx="15" fill="#f4f3f2" stroke="#e7e5e4" stroke-width="1"/>
+      <circle cx="18" cy="15" r="3.5" fill="#15803d"/>
+      <text x="30" y="19">calibrated confidence</text>
+    </g>
+    <g transform="translate(368, 470)">
+      <rect x="0" y="0" width="142" height="30" rx="15" fill="#f4f3f2" stroke="#e7e5e4" stroke-width="1"/>
+      <circle cx="18" cy="15" r="3.5" fill="#15803d"/>
+      <text x="30" y="19">tamper-evident audit</text>
+    </g>
+  </g>
+  <g transform="translate(40, 514)" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1c1917">
+    <rect x="0" y="0" width="138" height="30" rx="15" fill="#f4f3f2" stroke="#e7e5e4" stroke-width="1"/>
+    <circle cx="18" cy="15" r="3.5" fill="#15803d"/>
+    <text x="30" y="19">zero dependencies</text>
+  </g>
+
+  <text x="196" y="538" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="19" font-weight="400" font-style="italic" letter-spacing="-0.01em" fill="#1c1917">The jury foreman for AI agents.</text>
+  <text x="196" y="560" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="500" fill="#78716c">@takk/bayesconsensus</text>
+</svg>
